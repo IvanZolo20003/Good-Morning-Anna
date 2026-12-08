@@ -95,7 +95,35 @@ h1 i,.hero h1 i,.kicker,.mini-title,.magic,.daily-actions .mini-title{color:#5d7
 @keyframes snow-fall{0%{transform:translate3d(var(--x,0),-12vh,0) rotate(0deg)}100%{transform:translate3d(calc(var(--x,0) + var(--drift,20px)),110vh,0) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.snowfall{display:none}}
 
-</style></head><body><div class="snowfall" id="snowfall" aria-hidden="true"></div><div id="dawnIntro" role="dialog" aria-modal="true" aria-labelledby="dawnTitle" hidden>
+</style>
+<!-- Temporary essay mode. The original styles, markup and scripts are retained. -->
+<script>document.documentElement.dataset.morningMode = 'essay'; // Change to 'classic' to restore the previous site.</script>
+<style>
+.essay-only{display:none}
+html[data-morning-mode="essay"] .essay-only{display:block}
+html[data-morning-mode="essay"] #dawnIntro,html[data-morning-mode="essay"] .hero .kicker,html[data-morning-mode="essay"] .hero h1:not(.essay-only),html[data-morning-mode="essay"] #dailyWish,html[data-morning-mode="essay"] .hero .rule,html[data-morning-mode="essay"] #magic,html[data-morning-mode="essay"] #wish,html[data-morning-mode="essay"] #eggText,html[data-morning-mode="essay"] .flower-button,html[data-morning-mode="essay"] .section-heading,html[data-morning-mode="essay"] .morning-grid,html[data-morning-mode="essay"] .closing-note,html[data-morning-mode="essay"] .sign,html[data-morning-mode="essay"] #replayDawn{display:none!important}
+html[data-morning-mode="essay"] .page{justify-content:center;padding-top:30px}
+html[data-morning-mode="essay"] .card{max-width:620px;background:transparent!important;box-shadow:none!important}
+html[data-morning-mode="essay"] .hero{padding:24px 32px 32px}
+html[data-morning-mode="essay"] .hero-scene{pointer-events:none}
+html[data-morning-mode="essay"] .date-flower{padding:8px 14px}
+html[data-morning-mode="essay"] .essay-greeting{margin:0 0 16px}
+.essay-notice{margin:21px auto 0;padding:16px 18px;border:1px solid #dce8f6;border-radius:20px;background:#edf4fc;color:#526c8d;max-width:460px}
+.essay-notice .essay-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#627e9e;display:block;margin:0 0 8px}
+.essay-notice strong{display:block;font-family:Georgia,serif;font-size:23px;font-weight:400;color:#35506a;line-height:1.2}
+.essay-notice p{font-size:15px;margin:6px 0 0;line-height:1.5}
+.essay-feedback{margin:14px 0 0;padding:24px 24px 20px;text-align:left;background:#fff!important}
+.essay-feedback h2{margin-bottom:7px}
+.essay-feedback .answer-share{background:transparent!important;box-shadow:none!important;padding:0;border:0;text-align:left;margin:12px 0 0}
+.essay-feedback .share-note{min-height:110px;margin:10px 0 6px}
+.essay-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#627b95;margin:0 0 14px}
+.essay-feedback .share-action{font-size:14px;min-height:50px}
+.essay-feedback .share-status{min-height:0;text-align:center}
+.essay-feedback .share-status:empty{display:none}
+.essay-footer{margin:16px auto 0;color:#627b95;font-size:12px;text-align:center}
+@media(max-width:600px){html[data-morning-mode="essay"] .page{padding-top:16px}html[data-morning-mode="essay"] .hero{padding:19px 19px 25px}.essay-feedback{padding:20px 17px}.essay-notice{padding:14px 12px}.essay-notice strong{font-size:21px}.essay-meta{font-size:10px}}
+</style>
+</head><body><div class="snowfall" id="snowfall" aria-hidden="true"></div><div id="dawnIntro" role="dialog" aria-modal="true" aria-labelledby="dawnTitle" hidden>
 <svg class="dawn-art" viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
 <linearGradient id="dawnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#292b48" id="dawnTop"/><stop offset=".40" stop-color="#69516e" id="dawnMid"/><stop offset=".72" stop-color="#b2cfee" id="dawnColor1"/><stop offset="1" stop-color="#eef7ff" id="dawnColor2"/></linearGradient>
 <radialGradient id="dawnHalo"><stop stop-color="#f6fbff" stop-opacity=".9"/><stop offset=".35" stop-color="#d9eaff" stop-opacity=".48"/><stop offset="1" stop-color="#b8d4f4" stop-opacity="0"/></radialGradient>
@@ -128,7 +156,27 @@ h1 i,.hero h1 i,.kicker,.mini-title,.magic,.daily-actions .mini-title{color:#5d7
 <div class="kicker">для хорошего настроения</div><h1>Доброе утро,<br><i><button type="button" class="name-button" data-egg="name">Аня!</button></i></h1>
 <p class="copy" id="dailyWish">Пусть сегодня всё идёт по плану, а если и нет — то только в лучшую сторону.</p>
 <div class="rule" aria-hidden="true">✧ &nbsp; ✦ &nbsp; ✧</div><button class="magic" id="magic" type="button"><span aria-hidden="true">☀️</span><span id="buttonText">Тыкни меня</span></button><div id="wish" class="wish" aria-live="polite">Здесь спрятано немного утреннего волшебства ✨</div>
-</header><div class="section-heading"><span>✦</span><h2>Маленькие радости этого утра</h2><span>✦</span></div><div class="morning-grid"><section class="extra daily-actions" aria-label="Сюрпризы на сегодня">
+
+<div class="essay-only">
+  <h1 class="essay-only essay-greeting">Доброе утро,<br><i>Аня!</i></h1>
+  <p class="copy">Желаю тебе лёгкого и хорошего дня, прекрасного настроения и побольше поводов улыбнуться) 🤍</p>
+  <div class="essay-notice"><span class="essay-label">Объявление администрации сайта</span><strong>Обновлений не будет 😌</strong><p>Пишется эссе. Спасибо за понимание)</p></div>
+</div>
+</header>
+<section class="extra essay-feedback essay-only" aria-labelledby="essayFeedbackTitle">
+  <span class="section-label">ОБРАТНАЯ СВЯЗЬ</span>
+  <h2 id="essayFeedbackTitle">Книга жалоб и предложений</h2>
+  <p>Всё недовольство отсутствием обновлений можно оставить в поле ниже</p>
+  <form class="answer-share" id="essayFeedbackForm">
+    <label class="share-hint" for="essayNote">Твоё недовольство (или что-нибудь хорошее)</label>
+    <textarea class="share-note" id="essayNote" rows="4" maxlength="500" required placeholder="Админ хуесос…"></textarea>
+    <div class="essay-meta" style="justify-content:flex-end"><span id="essayCount">0 / 500</span></div>
+    <button class="share-action" type="submit" id="essaySend" disabled>Отправить</button>
+    <p class="share-status" id="essayStatus" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<p class="essay-footer essay-only">Администрация сайта на связи 🤍</p>
+<div class="section-heading"><span>✦</span><h2>Маленькие радости этого утра</h2><span>✦</span></div><div class="morning-grid"><section class="extra daily-actions" aria-label="Сюрпризы на сегодня">
 <button class="mini" id="complimentBtn" type="button" aria-expanded="false" aria-controls="complimentText"><span class="mini-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#e8a1a7" stroke="#d68e97" stroke-width=".5"><ellipse cx="24" cy="15" rx="7" ry="11"/><ellipse cx="24" cy="15" rx="7" ry="11" transform="rotate(72 24 24)"/><ellipse cx="24" cy="15" rx="7" ry="11" transform="rotate(144 24 24)"/><ellipse cx="24" cy="15" rx="7" ry="11" transform="rotate(216 24 24)"/><ellipse cx="24" cy="15" rx="7" ry="11" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="6" fill="#f9d89c"/></svg></span><span><span class="mini-title">Твой комплимент дня</span><span class="mini-sub">Нажми, чтобы открыть</span></span><span class="mini-arrow" aria-hidden="true">✧</span></button>
 <div class="reveal" id="complimentText" hidden></div>
 <button class="mini" id="messageBtn" type="button" aria-expanded="false" aria-controls="messageText"><span class="mini-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="5" fill="#f1c5b6" stroke="#ca9789"/><path d="M5 12L24 27L43 12M5 36L19 23M43 36L29 23" fill="none" stroke="#ca9789" stroke-width="1.2"/><path d="M24 28C10 19 20 14 24 20C28 14 38 19 24 28Z" fill="#bc707c"/></svg></span><span><span class="mini-title">Кое-что от меня</span><span class="mini-sub">Маленькое послание для тебя</span></span><span class="mini-arrow" aria-hidden="true">✧</span></button>
@@ -239,4 +287,36 @@ function closeDawn(){if(introBusy)return;introBusy=true;dawnBtn.disabled=true;in
 dawnBtn.addEventListener('click',closeDawn);$('replayDawn').addEventListener('click',showDawn);intro.addEventListener('keydown',e=>{if(e.key==='Escape')closeDawn();if(e.key==='Tab'){e.preventDefault();dawnBtn.focus()}});showDawn();
 $('finishBtn').addEventListener('click',()=>{const el=$('finishCard');el.classList.add('bloomed');$('finishText').hidden=false;$('finishBtn').setAttribute('aria-expanded','true');$('finishBtn').textContent='Цветочек для тебя';$('finishBtn').disabled=true;spark($('finishBtn'),23)});
 
-</script></body></html>
+</script>
+<script>
+// Essay mode is an additive layer; all previous features are preserved above.
+(function(){
+  if(document.documentElement.dataset.morningMode!=='essay')return;
+  const introEl=document.getElementById('dawnIntro');
+  introEl.hidden=true; document.body.classList.remove('intro-active');
+  document.getElementById('morningPage').inert=false;
+  document.querySelector('.hero-scene').inert=true;
+  const form=document.getElementById('essayFeedbackForm'),note=document.getElementById('essayNote'),send=document.getElementById('essaySend'),status=document.getElementById('essayStatus'),counter=document.getElementById('essayCount');
+  const draftKey='anya-essay-feedback-draft'; let busy=false;
+  try{note.value=(sessionStorage.getItem(draftKey)||'').slice(0,500)}catch(e){}
+  function sync(){counter.textContent=note.value.length+' / 500';send.disabled=busy||!note.value.trim();}
+  note.addEventListener('input',()=>{try{sessionStorage.setItem(draftKey,note.value)}catch(e){}status.textContent='';sync()});sync();
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); const message=note.value.trim();if(busy||!message)return;
+    if(!ANSWERS_USE_SERVER){status.textContent='Отправка пока не подключена.';return;}
+    busy=true;note.disabled=true;sync();status.textContent='Отправляю…';
+    // Reuse the existing worker contract: mood option 5 is "Всё бесит".
+    // No new Telegram token or backend changes required for this request format.
+    const payload={kind:'mood',answer:5,date:dateKey(new Date()),message};
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
+    try{
+      const r=await fetch(ANSWERS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store',signal:controller.signal});
+      const result=await r.json();if(!r.ok||result.ok!==true)throw Error('delivery');
+      note.value='';try{sessionStorage.removeItem(draftKey)}catch(e){}
+      status.textContent='Жалоба отправлена! Администрация ознакомится 😂';
+    }catch(e){status.textContent='Не получилось отправить. Текст сохранён, попробуй ещё раз)';}
+    finally{clearTimeout(timeout);busy=false;note.disabled=false;sync()}
+  });
+})();
+</script>
+</body></html>
