@@ -112,6 +112,7 @@ html[data-morning-mode="essay"] .essay-greeting{margin:0 0 16px}
 .essay-notice .essay-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#627e9e;display:block;margin:0 0 8px}
 .essay-notice strong{display:block;font-family:Georgia,serif;font-size:23px;font-weight:400;color:#35506a;line-height:1.2}
 .essay-notice p{font-size:15px;margin:6px 0 0;line-height:1.5}
+.essay-heart{display:inline-block;vertical-align:baseline;border:0;background:transparent;padding:4px 3px;color:inherit;font:inherit;cursor:pointer;line-height:1;transition:transform .25s;-webkit-tap-highlight-color:transparent}.essay-heart:hover,.essay-heart[aria-expanded="true"]{transform:scale(1.15)}.essay-heart:focus-visible{outline:2px solid #7898c8;outline-offset:3px;border-radius:8px}.essay-secret{margin:12px 0 0;padding:12px 13px;border-top:1px solid #d5e2f2;font-size:14px;line-height:1.6;color:#526c8d;animation:pop .45s both}
 .essay-feedback{margin:14px 0 0;padding:24px 24px 20px;text-align:left;background:#fff!important}
 .essay-feedback h2{margin-bottom:7px}
 .essay-feedback .answer-share{background:transparent!important;box-shadow:none!important;padding:0;border:0;text-align:left;margin:12px 0 0}
@@ -160,7 +161,7 @@ html[data-morning-mode="essay"] .essay-greeting{margin:0 0 16px}
 <div class="essay-only">
   <h1 class="essay-only essay-greeting">Доброе утро,<br><i>Аня!</i></h1>
   <p class="copy">Желаю тебе лёгкого и хорошего дня, прекрасного настроения и побольше поводов улыбнуться) 🤍</p>
-  <div class="essay-notice"><span class="essay-label">Объявление администрации сайта</span><strong>Обновлений не будет 😌</strong><p>Пишется эссе. Спасибо за понимание)</p></div>
+  <div class="essay-notice"><span class="essay-label">Объявление администрации сайта</span><strong>Обновление будет в 22:00 <button type="button" class="essay-heart" id="essayHeart" aria-label="Белое сердечко" aria-expanded="false" aria-controls="essaySecret">🤍</button></strong><p>Спасибо за терпение, солнышко)</p><div class="essay-secret" id="essaySecret" role="status" hidden>Секретное сообщение от администрации: админ соскучился и очень ждёт встречи с тобой. Вот бы сейчас тебя обнять) 🤍</div></div>
 </div>
 </header>
 <section class="extra essay-feedback essay-only" aria-labelledby="essayFeedbackTitle">
@@ -296,6 +297,8 @@ $('finishBtn').addEventListener('click',()=>{const el=$('finishCard');el.classLi
   introEl.hidden=true; document.body.classList.remove('intro-active');
   document.getElementById('morningPage').inert=false;
   document.querySelector('.hero-scene').inert=true;
+  const heart=document.getElementById('essayHeart'),secret=document.getElementById('essaySecret');
+  heart.addEventListener('click',()=>{const opening=secret.hidden;secret.hidden=!opening;heart.setAttribute('aria-expanded',String(opening));if(opening&&typeof spark==='function')spark(heart,18);});
   const form=document.getElementById('essayFeedbackForm'),note=document.getElementById('essayNote'),send=document.getElementById('essaySend'),status=document.getElementById('essayStatus'),counter=document.getElementById('essayCount');
   const draftKey='anya-essay-feedback-draft'; let busy=false;
   try{note.value=(sessionStorage.getItem(draftKey)||'').slice(0,500)}catch(e){}
