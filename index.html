@@ -50,18 +50,27 @@ const $=id=>document.getElementById(id); const now=new Date(); const dateKey=(d)
 'Доброе утро, солнце) Желаю тебе прекрасного настроения, лёгкого дня и побольше приятных неожиданностей. Обнимаю!',
 'Пусть сегодня тебе будет легко. И пусть среди всех дел найдётся хотя бы минутка, чтобы вспомнить, как сильно я рад, что мы теперь вместе.' ];
 const wishes=["Пусть сегодня у тебя обязательно случится что-нибудь, от чего ты улыбнёшься совершенно неожиданно.", "Желаю, чтобы сегодня всё получалось с первого раза. Даже если это попытка выбрать, что вкусненького съесть)", "Пусть самые приятные новости сегодня достанутся именно тебе.", "Желаю тебе побольше спокойных минут, тёплых встреч и хорошего настроения.", "Пусть сегодня найдётся время на всё, что тебе хочется, а не только на то, что нужно.", "Желаю тебе сегодня маленькой победы, которой ты сможешь гордиться.", "Пусть сегодня даже самые обычные мелочи приносят тебе радость.", "Желаю тебе встретить сегодня побольше добрых людей и ни одного любителя портить настроение)", "Пусть сегодня тебя ждёт какой-нибудь приятный сюрприз. Даже совсем маленький.", "Желаю, чтобы к вечеру ты могла сказать: «А ведь хороший был день!»", "Пусть сегодня будет побольше вкусного, смешного и уютного.", "Желаю тебе сил на важное, терпения на всякую ерунду и времени на себя.", "Пусть сегодня сбудется хотя бы одно твоё маленькое желание.", "Желаю тебе такого настроения, чтобы хотелось включить любимую музыку и подпевать)"];
-// A special greeting for 17 December 2026; other days retain their original rotation.
+// Special greeting for 17 December and envelope wishes for 18–20 December 2026.
 const specialGreetings={
  '2026-12-17': {
   intro:'Пусть этот четверг начнётся с улыбки и принесёт тебе что-нибудь очень хорошее.',
   morning:'Доброе утро, моё солнце) Надеюсь, ты сладко поспала и проснулась с хорошим настроением. Пусть сегодня всё получается без лишних нервов, дела заканчиваются быстрее, чем планировала, а поводов улыбнуться будет как можно больше ♡',
   wish:'Желаю тебе сегодня одной маленькой неожиданности, которая сделает весь день лучше. А ещё — чего-нибудь вкусненького, побольше улыбок и огромную порцию моих обнимашек)'
+ },
+ '2026-12-18': {
+  wish:'Пусть сегодня всё складывается чуть лучше, чем ты ожидаешь. А вечер будет таким уютным, что единственное, чего в нём не хватает, — моих обнимашек)'
+ },
+ '2026-12-19': {
+  wish:'Пусть наше маленькое путешествие будет наполнено красивыми местами, спонтанными приключениями, искренним смехом и моментами, которые захочется запомнить. А самое прекрасное в этой поездке для меня — то, что ты рядом.'
+ },
+ '2026-12-20': {
+  wish:'Желаю нам сегодня немного потеряться среди красивых улиц, забыть о времени и пополнить нашу копилку тёплых воспоминаний. Ведь не так важно, куда мы отправляемся, гораздо важнее — с кем.'
  }
 };
 const specialToday=specialGreetings[today];
 const secrets={star:['Ты нашла звёздочку. Кажется, теперь у тебя есть повод загадать желание)','Маленький факт: ты гораздо интереснее любого созвездия.'],star2:['Секретный бонус: плюс один виртуальный поцелуй.','Если ты это читаешь, значит, ты официально любопытная. Мне нравится)'],cloud:['Это облачко хранит для тебя обнимашки. Забрать можно при встрече.','На случай сложного дня: можно просто выдохнуть. Я рядом.'],sun:['Даже солнце тут немного смущается из-за тебя)','Солнце передаёт: ты сегодня замечательная. Хотя не только сегодня.'],heart:['Да, тут тоже что-то спрятано. Потому что с тобой хочется оставлять тепло везде.','Важное объявление: разработчик по-прежнему очень рад, что вы теперь вместе.']};
 let state={wishes:{},watered:[],intro:false};try{const stored=JSON.parse(localStorage.getItem('anya-morning-v2')||'null');if(stored&&typeof stored==='object')state={...state,...stored};}catch(e){}state.wishes=state.wishes?.[today]?{[today]:state.wishes[today]}:{};const save=()=>{try{localStorage.setItem('anya-morning-v2',JSON.stringify(state))}catch(e){}};if(!Array.isArray(state.watered)||state.watered.length===0){state.watered=['2026-12-16'];save();}if(specialToday && state.wishes[today]){state.wishes[today]=specialToday.wish;save();}
-$('date').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(now);$('morning').textContent=specialToday?.morning ?? messages[idx(messages)]; if(specialToday) document.querySelector('.intro-inner p').textContent=specialToday.intro;
+$('date').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(now);$('morning').textContent=specialToday?.morning ?? messages[idx(messages)]; if(specialToday?.intro) document.querySelector('.intro-inner p').textContent=specialToday.intro;
 $('introDate').textContent=$('date').textContent;const intro=$('intro');$('start').onclick=()=>{intro.classList.add('leaving');document.body.classList.remove('intro-active');$('mainContent').inert=false;setTimeout(()=>{intro.hidden=true;$('mainContent').querySelector('h1').setAttribute('tabindex','-1');$('mainContent').querySelector('h1').focus({preventScroll:true})},650)};const snow=$('snowfall');for(let i=0;i<48;i++){const f=document.createElement('i');f.className='flake';f.style.setProperty('--left',Math.random()*100+'%');f.style.setProperty('--size',(1.5+Math.random()*4)+'px');f.style.setProperty('--opacity',.25+Math.random()*.6);f.style.setProperty('--duration',(12+Math.random()*15)+'s');f.style.setProperty('--delay',(-Math.random()*25)+'s');f.style.setProperty('--drift',(-45+Math.random()*90)+'px');snow.append(f)};
 function showReason(){if(state.wishes[today]){$('envelope').classList.add('open');$('reasonText').hidden=false;$('reasonText').textContent=state.wishes[today];$('openReason').textContent='Сегодня уже открыто ♡';$('openReason').disabled=true;}}
 $('openReason').onclick=()=>{state.wishes={[today]:specialToday?.wish ?? wishes[idx(wishes)]};save();showReason();};showReason();
